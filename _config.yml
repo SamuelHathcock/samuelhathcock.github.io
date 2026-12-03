@@ -1,0 +1,7 @@
+title: Samuel Hathcock
+description: Dev writeups.
+theme: minima
+markdown: kramdown
+
+header_pages:
+  - about.md
