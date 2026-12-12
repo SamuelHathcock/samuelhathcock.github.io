@@ -7,7 +7,7 @@ As an engineer, one of the best ways to stay sharp is to look at what other engi
 
 Doing this by hand for one company takes hours. I wanted to do it systematically. In the end I made something that allows me to look through the opensource footprint of hundreds of engineers in a single work day and use agents to satisfy my curiousity.
 
-The very first problem I encountered and a prerequisite to whatever I could possible want to build in the future, was *accuracy*. An identity resolution problem. When googling someones basic employee information to find a related github account, are they the same person? How do you know?
+The very first problem I encountered and a prerequisite to anything that could come later was *accuracy*. An identity resolution problem. When googling someones basic employee information to find a related github account, are they the same person? How do you know?
 
 I went through several approaches to systematize this: 
 
@@ -28,7 +28,7 @@ The second approach was to show the LLM everything at once. The entire roster an
 
 The first glaring problem was scale. As the employees list and candidate pool grew, the number of possible pairings blew up. Filtering for technical roles and resolving obvious cases first helped, but it was still intractable for larger companies.
 
----
+
 
 Around this time I started researching OSINT techniques. I joined practitioner communities, pulled years of conversation history, and had an LLM surface techniques relevant to GitHub account discovery. I evaluated each one and built the useful ones into the pipeline as additional discovery methods. Some of these could resolve an account directly rather than scoring a list of candidates.
 
@@ -40,7 +40,11 @@ This cut the LLM's workload significantly. But I had reduced the workload by tru
 
 One of the discovery methods guessed email addresses, a common technique used in sales. If an employee's name was Big Bogs, and they worked at Witewally, try [big@witewally.ai](mailto:big@witewally.ai), [bogs@witewally.ai](mailto:bogs@witewally.ai), and so on. Sometimes github can tell you which account an email belongs to. When it hit, you got a concrete account instead of a confidence score.
 
-This worked. The project was suddenly producing usable results. But looking through and finding errors, it was clear I had only verified half of the relationship for these new results. GitHub told me which account owned that email. It didn't tell me I'd guessed the right email for the right employee. An employee named Sally Salmon gets the guessed address [sally@witewally.ai](mailto:sally@witewally.ai), the lookup resolves to some account, and now the system is confident it found Sally. But sally@ could belong to a completely different Sally at the company. The lookup succeeded, so the whole chain looked solid.
+
+
+This worked. The project was suddenly producing usable results. But looking through and finding errors, it was clear I had only verified half of the relationship for these new results.
+
+GitHub told me which account owned that email. It didn't tell me I'd guessed the right email for the right employee. An employee named Sally Salmon gets the guessed address [sally@witewally.ai](mailto:sally@witewally.ai), the lookup resolves to some account, and now the system is confident it found Sally. But sally@ could belong to a completely different Sally at the company. The lookup succeeded, so the whole chain looked solid.
 
 ![alt text](/assets/images/naive-match-line.png)
 
@@ -67,6 +71,8 @@ The second is the evidence. Every candidate that arrived through a lead got enri
 ![alt text](/assets/images/arbiter-evidence-diagram.png)
 
 Alice's evidence lines up to a T, same name and location. This is the best possible case, Alice would win when competing with a conflicting roster member. Dave is also a clear cut case of rejection.
+
+
 
 But what happens when some evidence corroborates and some contradicts? The first name is the same but the location is different. What if the github account is so empty you have very little to go off of?
 
