@@ -1,3 +1,9 @@
+---
+layout: post
+title: "Finding Engineers' GitHub Accounts: An Eval"
+date: 2026-12-03
+---
+
 As an engineer, one of the best ways to stay sharp is to look at what other engineers are building. Pick an interesting startup, find their engineers' public github accounts, and you can see what open source they are contributing to and infer the problems they are trying to solve.
 
 Doing this by hand for one company takes hours. I wanted to do it systematically. In the end I made something that allows me to look through the opensource footprint of hundreds of engineers in a single work day and use agents to satisfy my curiousity.
